@@ -113,7 +113,7 @@
           <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">
             BlueCal <span class="text-sky-600">AI</span>
           </h1>
-          <p class="text-[11px] text-slate-500 hidden sm:block truncate">ถ่ายรูปอาหาร • วิเคราะห์แคลอรี่ด้วย Gemini • เก็บข้อมูล Google Drive</p>
+          <p class="text-[11px] text-slate-500 hidden sm:block truncate">ถ่ายรูปอาหาร • วิเคราะห์แคลอรี่ด้วย Gemini AI</p>
         </div>
       </div>
 
@@ -125,22 +125,14 @@
         <button id="nav-analytics" type="button" data-tab="analytics" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-sky-700 flex items-center gap-1.5 transition">
           <i data-lucide="bar-chart-3" class="w-4 h-4"></i> สถิติแคลอรี่
         </button>
-        <button id="nav-settings" type="button" data-tab="settings" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-sky-700 flex items-center gap-1.5 transition">
-          <i data-lucide="cloud" class="w-4 h-4"></i> Gemini & Drive
-        </button>
       </nav>
 
-      <!-- Status Pills -->
+      <!-- Status Pill -->
       <div class="flex items-center gap-2 shrink-0">
-        <button id="status-api-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition" title="ตั้งค่า Gemini API และ Google Drive">
+        <div id="status-api-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200">
           <span id="status-api-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="status-api-text" class="hidden sm:inline">โหมดทดลอง AI</span>
-          <span class="sm:hidden">ตั้งค่า</span>
-        </button>
-        <button id="quick-sync-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-sky-600 text-white hover:bg-sky-700 transition shadow-sm" title="ซิงค์ข้อมูลกับ Google Drive">
-          <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">ซิงค์ Drive</span>
-        </button>
+          <span id="status-api-text">โหมดทดลอง AI</span>
+        </div>
       </div>
     </div>
 
@@ -151,9 +143,6 @@
       </button>
       <button type="button" data-tab="analytics" class="nav-tab flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-600 flex items-center justify-center gap-1 transition">
         <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> สถิติ
-      </button>
-      <button type="button" data-tab="settings" class="nav-tab flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-600 flex items-center justify-center gap-1 transition">
-        <i data-lucide="cloud" class="w-3.5 h-3.5"></i> API & Drive
       </button>
     </div>
   </header>
@@ -458,7 +447,7 @@
                   <i data-lucide="clipboard-list" class="w-4 h-4 text-sky-600"></i>
                   รายการอาหารที่บันทึก (<span id="log-date-heading">วันนี้</span>)
                 </h3>
-                <p class="text-xs text-slate-500 mt-0.5">แสดงชื่อเมนู แคลอรี่ องค์ประกอบ และสถานะการเก็บข้อมูล</p>
+                <p class="text-xs text-slate-500 mt-0.5">แสดงชื่อเมนู แคลอรี่ และองค์ประกอบอาหาร</p>
               </div>
 
               <!-- Meal Type Filter Pills -->
@@ -544,178 +533,6 @@
           <div class="relative h-72">
             <canvas id="meal-type-chart"></canvas>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: SETTINGS (GEMINI API & GOOGLE DRIVE) ==================== -->
-    <section id="view-settings" class="hidden space-y-6 fade-in">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-        <!-- Gemini API Configuration -->
-        <div class="lg:col-span-6 glass-card rounded-3xl p-6 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
-              <i data-lucide="key-round" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h3 class="font-bold text-slate-900 text-base">เชื่อมต่อ Gemini API</h3>
-              <p class="text-xs text-slate-500">ใช้แปลงรูปภาพอาหารเป็นชื่อเมนูและจำนวนแคลอรี่จริง</p>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            <div>
-              <label for="cfg-gemini-key" class="block text-xs font-semibold text-slate-700 mb-1">Gemini API Key (จาก Google AI Studio)</label>
-              <div class="relative">
-                <input id="cfg-gemini-key" type="password" placeholder="AIzaSy..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-sky-200 bg-white text-sm font-num focus:outline-none focus:ring-2 focus:ring-sky-400" />
-                <button id="toggle-key-vis" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-600 p-1" aria-label="แสดงหรือซ่อน API Key">
-                  <i data-lucide="eye" class="w-4 h-4"></i>
-                </button>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">หากตั้งค่า GEMINI_API_KEY ฝั่ง Server บน Vercel (/api/analyze-food) แล้ว ไม่จำเป็นต้องกรอกช่องนี้ครับ</p>
-            </div>
-
-            <div>
-              <label for="cfg-gemini-model" class="block text-xs font-semibold text-slate-700 mb-1">โมเดล Gemini สำหรับวิเคราะห์ภาพ</label>
-              <select id="cfg-gemini-model" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
-                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (แนะนำ — เร็วและประหยัด)</option>
-                <option value="gemini-3.6-flash">gemini-3.6-flash (แม่นยำสูง)</option>
-                <option value="gemini-3.8-flash">gemini-3.8-flash (วิเคราะห์ละเอียดสูงสุด)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="cfg-daily-goal" class="block text-xs font-semibold text-slate-700 mb-1">เป้าหมายแคลอรี่ต่อวัน (kcal)</label>
-              <input id="cfg-daily-goal" type="number" min="800" max="6000" step="50" value="2000" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm font-num font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400" />
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button id="save-settings-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
-                <i data-lucide="save" class="w-4 h-4"></i> บันทึกการตั้งค่า
-              </button>
-              <button id="test-gemini-btn" type="button" class="py-2.5 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-sm font-medium transition">
-                ทดสอบเชื่อมต่อ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Google Drive Storage Integration -->
-        <div class="lg:col-span-6 glass-card rounded-3xl p-6 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-              <i data-lucide="hard-drive" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h3 class="font-bold text-slate-900 text-base">เก็บข้อมูลบน Google Drive ของคุณ</h3>
-              <p class="text-xs text-slate-500">เชื่อมผ่าน Google Apps Script Web App (เก็บรูป + JSON + Google Sheet)</p>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            <div>
-              <label for="cfg-drive-url" class="block text-xs font-semibold text-slate-700 mb-1">Google Apps Script Web App URL</label>
-              <input id="cfg-drive-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm font-num focus:outline-none focus:ring-2 focus:ring-sky-400" />
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <button id="sync-push-btn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
-                <i data-lucide="cloud-upload" class="w-4 h-4"></i> อัปโหลดขึ้น Drive
-              </button>
-              <button id="sync-pull-btn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
-                <i data-lucide="cloud-download" class="w-4 h-4"></i> ดึงข้อมูลจาก Drive
-              </button>
-            </div>
-
-            <!-- Offline Export / Import Fallback -->
-            <div class="pt-3 border-t border-sky-100 space-y-2">
-              <p class="text-xs font-semibold text-slate-700">สำรอง / ส่งออกไฟล์ด้วยตนเอง</p>
-              <div class="flex flex-wrap gap-2">
-                <button id="export-json-btn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-medium border border-sky-200 transition flex items-center gap-1.5">
-                  <i data-lucide="file-json" class="w-3.5 h-3.5"></i> ส่งออก JSON
-                </button>
-                <button id="export-csv-btn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-medium border border-sky-200 transition flex items-center gap-1.5">
-                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> ส่งออก CSV
-                </button>
-                <label class="px-3 py-1.5 rounded-lg bg-white hover:bg-sky-50 text-slate-700 text-xs font-medium border border-slate-200 transition flex items-center gap-1.5 cursor-pointer">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> นำเข้า JSON
-                  <input id="import-json-input" type="file" accept=".json" class="hidden" />
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Apps Script Code Box (Full Width) -->
-        <div class="lg:col-span-12 glass-card rounded-3xl p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                <i data-lucide="code-2" class="w-5 h-5 text-sky-600"></i>
-                โค้ด Google Apps Script สำหรับสร้างระบบเก็บข้อมูลใน Google Drive (ติดตั้งใน 1 นาที)
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5">
-                ไปที่ <span class="font-semibold text-sky-700">script.google.com</span> → สร้างโปรเจกต์ใหม่ → วางโค้ดนี้ → กด Deploy (New deployment → Web app → Execute as: Me → Who has access: Anyone) แล้วนำ URL มาวางด้านบน
-              </p>
-            </div>
-            <button id="copy-gas-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition">
-              <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกโค้ด Apps Script
-            </button>
-          </div>
-          <pre id="gas-code-block" class="bg-slate-900 text-sky-100 text-xs font-mono p-4 rounded-2xl overflow-x-auto leading-relaxed max-h-72"><code>// BlueCal AI — Google Drive & Google Sheets Storage Backend (Code.gs)
-const FOLDER_NAME = 'BlueCal_AI_FoodLog';
-const DATA_FILE_NAME = 'bluecal_data.json';
-
-function getOrCreateFolder_() {
-  const it = DriveApp.getFoldersByName(FOLDER_NAME);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
-}
-
-function getOrCreateDataFile_(folder) {
-  const it = folder.getFilesByName(DATA_FILE_NAME);
-  if (it.hasNext()) return it.next();
-  return folder.createFile(DATA_FILE_NAME, JSON.stringify({ meals: [] }, null, 2), MimeType.PLAIN_TEXT);
-}
-
-function doGet() {
-  try {
-    const folder = getOrCreateFolder_();
-    const file = getOrCreateDataFile_(folder);
-    const data = JSON.parse(file.getBlob().getDataAsString() || '{"meals":[]}');
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, meals: data.meals || [] }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-function doPost(e) {
-  try {
-    const payload = JSON.parse(e.postData.contents);
-    const folder = getOrCreateFolder_();
-    const file = getOrCreateDataFile_(folder);
-    const meals = Array.isArray(payload.meals) ? payload.meals : [];
-
-    // บันทึกรูปอาหารใหม่เป็นไฟล์ .jpg ลงโฟลเดอร์ Google Drive
-    meals.forEach(function(m) {
-      if (m.imageData && m.imageData.indexOf('data:image') === 0 && !m.driveFileUrl) {
-        const base64 = m.imageData.split(',')[1];
-        const blob = Utilities.newBlob(Utilities.base64Decode(base64), 'image/jpeg', 'meal_' + m.id + '.jpg');
-        const imgFile = folder.createFile(blob);
-        m.driveFileUrl = imgFile.getUrl();
-      }
-    });
-
-    file.setContent(JSON.stringify({ updatedAt: new Date().toISOString(), meals: meals }, null, 2));
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, count: meals.length, folderUrl: folder.getUrl() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}</code></pre>
         </div>
       </div>
     </section>
@@ -1120,10 +937,6 @@ function doPost(e) {
                   </div>`
                 : '';
 
-            const syncBadge = meal.syncedDrive
-              ? `<span class="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full"><i data-lucide="cloud-check" class="w-3 h-3"></i> Drive</span>`
-              : `<span class="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full"><i data-lucide="hard-drive" class="w-3 h-3"></i> ในเครื่อง</span>`;
-
             return `
               <article class="meal-card bg-white rounded-2xl p-3.5 sm:p-4 border border-sky-100 shadow-sm flex gap-3.5 items-start">
                 ${thumb}
@@ -1133,7 +946,6 @@ function doPost(e) {
                       <div class="flex flex-wrap items-center gap-1.5 mb-1">
                         <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${mealColors[meal.mealType] || mealColors['กลางวัน']}">${escapeHtml(meal.mealType)}</span>
                         <span class="text-[11px] text-slate-400 font-num">${escapeHtml(meal.time || '')}</span>
-                        ${syncBadge}
                       </div>
                       <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug break-words">${escapeHtml(meal.dishName)}</h4>
                     </div>
@@ -1274,7 +1086,7 @@ function doPost(e) {
       // ---------- Tab Switching ----------
       function switchTab(tabName) {
         state.activeTab = tabName;
-        ['home', 'analytics', 'settings'].forEach((name) => {
+        ['home', 'analytics'].forEach((name) => {
           const sec = document.getElementById(`view-${name}`);
           if (sec) sec.classList.toggle('hidden', name !== tabName);
         });
@@ -1285,12 +1097,6 @@ function doPost(e) {
         });
         if (tabName === 'analytics') {
           renderAnalytics();
-        }
-        if (tabName === 'settings') {
-          document.getElementById('cfg-gemini-key').value = state.settings.geminiApiKey || '';
-          document.getElementById('cfg-gemini-model').value = state.settings.geminiModel || 'gemini-3.5-flash-lite';
-          document.getElementById('cfg-drive-url').value = state.settings.driveScriptUrl || '';
-          document.getElementById('cfg-daily-goal').value = state.settings.dailyGoal || 2000;
         }
       }
 
@@ -1516,7 +1322,7 @@ function doPost(e) {
                     { name: 'เนื้อสัตว์และซอสปรุงรส', calories: 240 },
                     { name: 'ผักเคียง / เครื่องเคียง', calories: 60 }
                   ],
-                  healthTip: 'ไปที่แท็บ "Gemini & Drive" เพื่อใส่ Gemini API Key สำหรับวิเคราะห์ภาพอาหารจริงของคุณได้เลยครับ'
+                  healthTip: 'ข้อมูลนี้เป็นการประเมินเบื้องต้นในโหมดทดลอง คุณสามารถปรับแก้แคลอรี่ก่อนบันทึกได้ครับ'
                 };
             populateAnalysisResult(preset, true);
             showToast('วิเคราะห์ในโหมดทดลองเสร็จแล้ว คุณสามารถแก้ไขค่าและกดบันทึกได้เลย', 'info');
@@ -1529,62 +1335,6 @@ function doPost(e) {
         }
       }
 
-      // ---------- Google Drive Apps Script Sync ----------
-      async function pushToGoogleDrive(silent) {
-        const url = (state.settings.driveScriptUrl || '').trim();
-        if (!url) {
-          if (!silent) {
-            showToast('ยังไม่ได้ตั้งค่า Google Apps Script URL กรุณาไปที่แท็บ Gemini & Drive', 'info');
-            switchTab('settings');
-          }
-          return false;
-        }
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ meals: state.meals })
-          });
-          const data = await res.json();
-          if (data && data.ok) {
-            state.meals.forEach((m) => {
-              m.syncedDrive = true;
-            });
-            safeSet(STORAGE_KEYS.MEALS, state.meals);
-            renderMealList();
-            if (!silent) showToast(`ซิงค์ ${state.meals.length} รายการขึ้น Google Drive สำเร็จ!`, 'success');
-            return true;
-          }
-          throw new Error((data && data.error) || 'ไม่สามารถบันทึกได้');
-        } catch (err) {
-          if (!silent) showToast(`ซิงค์ Google Drive ไม่สำเร็จ: ${err.message}`, 'error');
-          return false;
-        }
-      }
-
-      async function pullFromGoogleDrive() {
-        const url = (state.settings.driveScriptUrl || '').trim();
-        if (!url) {
-          showToast('กรุณากรอก Google Apps Script Web App URL ก่อนครับ', 'info');
-          return;
-        }
-        try {
-          const res = await fetch(url);
-          const data = await res.json();
-          if (data && data.ok && Array.isArray(data.meals)) {
-            state.meals = data.meals.map((m) => Object.assign({}, m, { syncedDrive: true }));
-            safeSet(STORAGE_KEYS.MEALS, state.meals);
-            renderDashboard();
-            renderMealList();
-            showToast(`ดึงข้อมูล ${state.meals.length} มื้อจาก Google Drive สำเร็จ!`, 'success');
-          } else {
-            throw new Error((data && data.error) || 'รูปแบบข้อมูลไม่ถูกต้อง');
-          }
-        } catch (err) {
-          showToast(`ดึงข้อมูลจาก Drive ไม่สำเร็จ: ${err.message}`, 'error');
-        }
-      }
-
       // ---------- Save Meal ----------
       function saveMealRecord(record) {
         state.meals.unshift(record);
@@ -1592,49 +1342,6 @@ function doPost(e) {
         renderDashboard();
         renderMealList();
         showToast(`บันทึก "${record.dishName}" (${record.calories} kcal) แล้ว!`, 'success');
-        if (state.settings.driveScriptUrl) {
-          pushToGoogleDrive(true);
-        }
-      }
-
-      // ---------- Export / Import ----------
-      function downloadBlob(content, filename, mime) {
-        const blob = new Blob([content], { type: mime });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      }
-
-      function copyTextSafe(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(
-            () => showToast('คัดลอกโค้ด Apps Script เรียบร้อย!', 'success'),
-            () => fallbackCopy(text)
-          );
-        } else {
-          fallbackCopy(text);
-        }
-      }
-
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('คัดลอกโค้ด Apps Script เรียบร้อย!', 'success');
-        } catch (e) {
-          showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความแล้วคัดลอกเอง', 'error');
-        }
-        ta.remove();
       }
 
       // ---------- Event Listeners ----------
@@ -1643,9 +1350,6 @@ function doPost(e) {
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
-
-        document.getElementById('status-api-btn').addEventListener('click', () => switchTab('settings'));
-        document.getElementById('quick-sync-btn').addEventListener('click', () => pushToGoogleDrive(false));
 
         // Date navigation
         document.getElementById('prev-day-btn').addEventListener('click', () => {
@@ -1845,116 +1549,6 @@ function doPost(e) {
           showToast(`อัปเดตเป้าหมายเป็น ${val.toLocaleString('en-US')} kcal/วัน`, 'success');
         });
 
-        // Settings Controls
-        document.getElementById('toggle-key-vis').addEventListener('click', () => {
-          const inp = document.getElementById('cfg-gemini-key');
-          inp.type = inp.type === 'password' ? 'text' : 'password';
-        });
-
-        document.getElementById('save-settings-btn').addEventListener('click', () => {
-          state.settings.geminiApiKey = document.getElementById('cfg-gemini-key').value.trim();
-          state.settings.geminiModel = document.getElementById('cfg-gemini-model').value;
-          state.settings.driveScriptUrl = document.getElementById('cfg-drive-url').value.trim();
-          state.settings.dailyGoal = Number(document.getElementById('cfg-daily-goal').value) || 2000;
-          safeSet(STORAGE_KEYS.SETTINGS, state.settings);
-          renderStatusIndicators();
-          renderDashboard();
-          showToast('บันทึกการตั้งค่า Gemini API และ Google Drive เรียบร้อย!', 'success');
-        });
-
-        document.getElementById('test-gemini-btn').addEventListener('click', async () => {
-          const key = document.getElementById('cfg-gemini-key').value.trim();
-          const model = document.getElementById('cfg-gemini-model').value;
-          if (!key) {
-            const ok = await checkServerApi();
-            if (ok) {
-              showToast(`เชื่อมต่อ Server API (/api/analyze-food) สำเร็จพร้อมใช้งาน!`, 'success');
-            } else {
-              showToast('ยังไม่ได้ตั้งค่า GEMINI_API_KEY บน Server และยังไม่ได้กรอก Key ในช่องนี้', 'error');
-            }
-            return;
-          }
-          try {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-            const res = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] })
-            });
-            if (res.ok) {
-              showToast(`เชื่อมต่อ ${model} สำเร็จพร้อมใช้งาน!`, 'success');
-            } else {
-              showToast(`เชื่อมต่อไม่สำเร็จ (HTTP ${res.status}) กรุณาตรวจสอบ API Key หรือ Billing`, 'error');
-            }
-          } catch (err) {
-            showToast(`เกิดข้อผิดพลาด: ${err.message}`, 'error');
-          }
-        });
-
-        document.getElementById('sync-push-btn').addEventListener('click', () => {
-          state.settings.driveScriptUrl = document.getElementById('cfg-drive-url').value.trim();
-          safeSet(STORAGE_KEYS.SETTINGS, state.settings);
-          pushToGoogleDrive(false);
-        });
-        document.getElementById('sync-pull-btn').addEventListener('click', () => {
-          state.settings.driveScriptUrl = document.getElementById('cfg-drive-url').value.trim();
-          safeSet(STORAGE_KEYS.SETTINGS, state.settings);
-          pullFromGoogleDrive();
-        });
-
-        document.getElementById('copy-gas-btn').addEventListener('click', () => {
-          const code = document.getElementById('gas-code-block').innerText;
-          copyTextSafe(code);
-        });
-
-        // Export JSON & CSV + Import JSON
-        document.getElementById('export-json-btn').addEventListener('click', () => {
-          downloadBlob(
-            JSON.stringify({ exportedAt: new Date().toISOString(), meals: state.meals }, null, 2),
-            `bluecal_backup_${getTodayStr()}.json`,
-            'application/json'
-          );
-          showToast('ดาวน์โหลดไฟล์สำรอง JSON แล้ว', 'success');
-        });
-
-        document.getElementById('export-csv-btn').addEventListener('click', () => {
-          const header = ['Date', 'Time', 'MealType', 'DishName', 'Calories_kcal', 'Protein_g', 'Carbs_g', 'Fat_g'];
-          const rows = state.meals.map((m) => [
-            m.date,
-            m.time || '',
-            m.mealType,
-            `"${String(m.dishName || '').replace(/"/g, '""')}"`,
-            m.calories,
-            (m.macros && m.macros.protein) || 0,
-            (m.macros && m.macros.carbs) || 0,
-            (m.macros && m.macros.fat) || 0
-          ]);
-          const csv = '\uFEFF' + [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
-          downloadBlob(csv, `bluecal_foodlog_${getTodayStr()}.csv`, 'text/csv;charset=utf-8');
-          showToast('ส่งออกไฟล์ CSV เรียบร้อย (เปิดใน Google Sheets ได้เลย)', 'success');
-        });
-
-        document.getElementById('import-json-input').addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function (ev) {
-            try {
-              const parsed = JSON.parse(ev.target.result);
-              const imported = Array.isArray(parsed) ? parsed : parsed.meals;
-              if (!Array.isArray(imported)) throw new Error('ไฟล์ไม่ถูกต้อง');
-              state.meals = imported;
-              safeSet(STORAGE_KEYS.MEALS, state.meals);
-              renderDashboard();
-              renderMealList();
-              showToast(`นำเข้าข้อมูล ${imported.length} รายการสำเร็จ!`, 'success');
-            } catch (err) {
-              showToast('ไม่สามารถนำเข้าไฟล์ JSON นี้ได้', 'error');
-            }
-          };
-          reader.readAsText(file);
-          e.target.value = '';
-        });
       }
 
       // ---------- Init ----------
