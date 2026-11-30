@@ -573,7 +573,7 @@
                   <i data-lucide="eye" class="w-4 h-4"></i>
                 </button>
               </div>
-              <p class="text-[11px] text-slate-500 mt-1">เก็บคีย์ไว้เฉพาะในเบราว์เซอร์ของคุณ (Local Storage) ไม่ส่งไปที่อื่นนอกจาก Gemini API</p>
+              <p class="text-[11px] text-slate-500 mt-1">หากตั้งค่า GEMINI_API_KEY ฝั่ง Server บน Vercel (/api/analyze-food) แล้ว ไม่จำเป็นต้องกรอกช่องนี้ครับ</p>
             </div>
 
             <div>
@@ -891,6 +891,7 @@ function doPost(e) {
         currentSampleKey: null,
         pendingAnalysis: null,
         cameraStream: null,
+        serverApiReady: false,
         charts: { weekly: null, mealType: null }
       };
 
@@ -988,6 +989,21 @@ function doPost(e) {
         });
       }
 
+      // ---------- Server Proxy Detection (Vercel /api/analyze-food) ----------
+      async function checkServerApi() {
+        try {
+          if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return false;
+          const res = await fetch('/api/analyze-food', { method: 'GET' });
+          if (!res.ok) return false;
+          const data = await res.json();
+          state.serverApiReady = Boolean(data && data.ok && data.configured);
+        } catch (e) {
+          state.serverApiReady = false;
+        }
+        renderStatusIndicators();
+        return state.serverApiReady;
+      }
+
       // ---------- Render Status Indicators ----------
       function renderStatusIndicators() {
         const dot = document.getElementById('status-api-dot');
@@ -995,9 +1011,13 @@ function doPost(e) {
         const analyzeLabel = document.getElementById('analyze-btn-label');
         const hasKey = Boolean(state.settings.geminiApiKey && state.settings.geminiApiKey.trim().length > 10);
 
-        if (hasKey) {
+        if (state.serverApiReady) {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-          txt.textContent = `Gemini API พร้อมใช้`;
+          txt.textContent = 'Server API พร้อมใช้';
+          analyzeLabel.textContent = `วิเคราะห์แคลอรี่ด้วย ${state.settings.geminiModel} (Server)`;
+        } else if (hasKey) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          txt.textContent = 'Gemini API พร้อมใช้';
           analyzeLabel.textContent = `วิเคราะห์แคลอรี่ด้วย ${state.settings.geminiModel}`;
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-amber-400';
@@ -1459,7 +1479,23 @@ function doPost(e) {
         const hasKey = Boolean(state.settings.geminiApiKey && state.settings.geminiApiKey.trim().length > 10);
 
         try {
-          if (hasKey) {
+          if (state.serverApiReady) {
+            document.getElementById('scan-status-sub').textContent = `กำลังวิเคราะห์ผ่าน Server (${state.settings.geminiModel})...`;
+            const res = await fetch('/api/analyze-food', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                imageDataUrl: state.currentImageData,
+                model: state.settings.geminiModel || 'gemini-3.5-flash-lite'
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              throw new Error(data.error || `Server Error (HTTP ${res.status})`);
+            }
+            populateAnalysisResult(data.result, false);
+            showToast(`วิเคราะห์สำเร็จ: ${data.result.dishName} (${data.result.totalCalories} kcal)`, 'success');
+          } else if (hasKey) {
             document.getElementById('scan-status-sub').textContent = `กำลังเรียก ${state.settings.geminiModel}...`;
             const result = await callGeminiVision(state.currentImageData);
             populateAnalysisResult(result, false);
@@ -1830,7 +1866,12 @@ function doPost(e) {
           const key = document.getElementById('cfg-gemini-key').value.trim();
           const model = document.getElementById('cfg-gemini-model').value;
           if (!key) {
-            showToast('กรุณากรอก Gemini API Key ก่อนทดสอบ', 'error');
+            const ok = await checkServerApi();
+            if (ok) {
+              showToast(`เชื่อมต่อ Server API (/api/analyze-food) สำเร็จพร้อมใช้งาน!`, 'success');
+            } else {
+              showToast('ยังไม่ได้ตั้งค่า GEMINI_API_KEY บน Server และยังไม่ได้กรอก Key ในช่องนี้', 'error');
+            }
             return;
           }
           try {
@@ -1843,7 +1884,7 @@ function doPost(e) {
             if (res.ok) {
               showToast(`เชื่อมต่อ ${model} สำเร็จพร้อมใช้งาน!`, 'success');
             } else {
-              showToast(`เชื่อมต่อไม่สำเร็จ (HTTP ${res.status}) กรุณาตรวจสอบ API Key`, 'error');
+              showToast(`เชื่อมต่อไม่สำเร็จ (HTTP ${res.status}) กรุณาตรวจสอบ API Key หรือ Billing`, 'error');
             }
           } catch (err) {
             showToast(`เกิดข้อผิดพลาด: ${err.message}`, 'error');
@@ -1922,6 +1963,7 @@ function doPost(e) {
         renderStatusIndicators();
         renderDashboard();
         renderMealList();
+        checkServerApi();
         if (window.lucide) window.lucide.createIcons();
       }
 
