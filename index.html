@@ -113,7 +113,7 @@
           <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">
             BlueCal <span class="text-sky-600">AI</span>
           </h1>
-          <p class="text-[11px] text-slate-500 hidden sm:block truncate">ถ่ายรูปอาหาร • วิเคราะห์แคลอรี่ด้วย Gemini AI</p>
+          <p class="text-[11px] text-slate-500 hidden sm:block truncate">ถ่ายรูปอาหาร • วิเคราะห์แคลอรี่อัตโนมัติด้วย Gemini AI</p>
         </div>
       </div>
 
@@ -129,10 +129,10 @@
 
       <!-- Status Pill -->
       <div class="flex items-center gap-2 shrink-0">
-        <div id="status-api-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200">
+        <button id="status-api-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition" title="ตรวจสอบสถานะ Gemini AI">
           <span id="status-api-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="status-api-text">โหมดทดลอง AI</span>
-        </div>
+        </button>
       </div>
     </div>
 
@@ -447,7 +447,7 @@
                   <i data-lucide="clipboard-list" class="w-4 h-4 text-sky-600"></i>
                   รายการอาหารที่บันทึก (<span id="log-date-heading">วันนี้</span>)
                 </h3>
-                <p class="text-xs text-slate-500 mt-0.5">แสดงชื่อเมนู แคลอรี่ และองค์ประกอบอาหาร</p>
+                <p class="text-xs text-slate-500 mt-0.5">แสดงชื่อเมนู แคลอรี่ และองค์ประกอบอาหารประจำวัน</p>
               </div>
 
               <!-- Meal Type Filter Pills -->
@@ -839,7 +839,7 @@
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-amber-400';
           txt.textContent = 'โหมดทดลอง AI';
-          analyzeLabel.textContent = 'วิเคราะห์แคลอรี่ (โหมดทดลอง / ตั้งค่า API ได้)';
+          analyzeLabel.textContent = 'วิเคราะห์แคลอรี่ด้วย Gemini AI';
         }
       }
 
@@ -937,6 +937,8 @@
                   </div>`
                 : '';
 
+
+
             return `
               <article class="meal-card bg-white rounded-2xl p-3.5 sm:p-4 border border-sky-100 shadow-sm flex gap-3.5 items-start">
                 ${thumb}
@@ -946,6 +948,7 @@
                       <div class="flex flex-wrap items-center gap-1.5 mb-1">
                         <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${mealColors[meal.mealType] || mealColors['กลางวัน']}">${escapeHtml(meal.mealType)}</span>
                         <span class="text-[11px] text-slate-400 font-num">${escapeHtml(meal.time || '')}</span>
+                        
                       </div>
                       <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug break-words">${escapeHtml(meal.dishName)}</h4>
                     </div>
@@ -1254,7 +1257,7 @@
 
         const badge = document.getElementById('result-mode-badge');
         badge.innerHTML = isDemo
-          ? `<i data-lucide="sparkles" class="w-3 h-3"></i> โหมดทดลอง (ใส่ Gemini API Key เพื่อวิเคราะห์จริง)`
+          ? `<i data-lucide="sparkles" class="w-3 h-3"></i> โหมดทดลอง AI`
           : `<i data-lucide="check-circle-2" class="w-3 h-3"></i> วิเคราะห์ด้วย ${escapeHtml(state.settings.geminiModel)}`;
 
         const itemsList = document.getElementById('res-items-list');
@@ -1322,7 +1325,7 @@
                     { name: 'เนื้อสัตว์และซอสปรุงรส', calories: 240 },
                     { name: 'ผักเคียง / เครื่องเคียง', calories: 60 }
                   ],
-                  healthTip: 'ข้อมูลนี้เป็นการประเมินเบื้องต้นในโหมดทดลอง คุณสามารถปรับแก้แคลอรี่ก่อนบันทึกได้ครับ'
+                  healthTip: 'วิเคราะห์ในโหมดทดลอง คุณสามารถปรับแก้ชื่อเมนูและแคลอรี่ก่อนบันทึกได้ทันทีครับ'
                 };
             populateAnalysisResult(preset, true);
             showToast('วิเคราะห์ในโหมดทดลองเสร็จแล้ว คุณสามารถแก้ไขค่าและกดบันทึกได้เลย', 'info');
@@ -1334,7 +1337,6 @@
           btn.disabled = false;
         }
       }
-
       // ---------- Save Meal ----------
       function saveMealRecord(record) {
         state.meals.unshift(record);
@@ -1342,13 +1344,22 @@
         renderDashboard();
         renderMealList();
         showToast(`บันทึก "${record.dishName}" (${record.calories} kcal) แล้ว!`, 'success');
-      }
 
+      }
       // ---------- Event Listeners ----------
       function bindEvents() {
         // Tabs
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('status-api-btn').addEventListener('click', async () => {
+          const ok = await checkServerApi();
+          if (ok) {
+            showToast('เชื่อมต่อ Server API (/api/analyze-food) พร้อมใช้งานแล้ว', 'success');
+          } else {
+            showToast('กำลังทำงานในโหมดทดลอง (ตรวจสอบ GEMINI_API_KEY บน Vercel)', 'info');
+          }
         });
 
         // Date navigation
@@ -1548,7 +1559,6 @@
           goalModal.classList.add('hidden');
           showToast(`อัปเดตเป้าหมายเป็น ${val.toLocaleString('en-US')} kcal/วัน`, 'success');
         });
-
       }
 
       // ---------- Init ----------
